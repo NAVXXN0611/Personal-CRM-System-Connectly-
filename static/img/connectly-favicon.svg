@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Connectly logo">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="0.55" stop-color="#13263b"/>
+      <stop offset="1" stop-color="#d96c5f"/>
+    </linearGradient>
+    <linearGradient id="line" x1="18" y1="18" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#9ee6dc"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <path d="M42.8 22.6a15.1 15.1 0 1 0 0 18.8" fill="none" stroke="url(#line)" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="23" cy="32" r="4.5" fill="#fff7ed"/>
+  <circle cx="41" cy="22.5" r="4.5" fill="#9ee6dc"/>
+  <circle cx="41" cy="41.5" r="4.5" fill="#ffd6cc"/>
+  <path d="M27 30.1 37 24.7M27 33.9 37 39.3" fill="none" stroke="#fff7ed" stroke-width="2.8" stroke-linecap="round"/>
+</svg>
