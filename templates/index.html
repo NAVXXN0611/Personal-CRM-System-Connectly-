@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connectly - Personal CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Personal CRM home">
+      <span class="brand-mark">P</span>
+      <span>
+        <strong>Connectly</strong>
+        <small>Network intelligence</small>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#features">Features</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#pricing">Roadmap</a>
+      <a href="{{ url_for('login') }}">Login</a>
+    </nav>
+    <a class="nav-cta" href="{{ url_for('signup') }}">Sign up</a>
+  </header>
+
+  <main>
+    <section class="hero-section" id="home">
+      <div class="hero-media" aria-hidden="true">
+        <img src="{{ url_for('static', filename='img/personal-crm-hero.png') }}" alt="">
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="eyebrow light">Personal relationship management</span>
+        <h1>Remember every person, promise, and follow-up.</h1>
+        <p>
+          A personal CRM built for freelancers, founders, investors, and busy professionals who want their network to feel warm, organized, and intentional.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-button" href="{{ url_for('signup') }}">Start organizing</a>
+          <a class="secondary-button" href="{{ url_for('login') }}">Explore features</a>
+        </div>
+        <div class="hero-stats" aria-label="Product highlights">
+          <span><strong>360</strong> contact context</span>
+          <span><strong>14d</strong> recent touchpoints</span>
+          <span><strong>0</strong> spreadsheet chaos</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section intro-band">
+      <div class="section-heading">
+        <span class="eyebrow">Why this exists</span>
+        <h2>A personal CRM is not a sales machine. It is your memory for people.</h2>
+      </div>
+      <p class="section-copy">
+        Business CRMs focus on deals and sales pipelines. This app focuses on relationships: who someone is, when you last spoke, what matters to them, what you promised, and when to reconnect. It is designed for people who network through LinkedIn, email, events, communities, clients, friends, mentors, and investors.
+      </p>
+    </section>
+
+    <section class="section feature-band" id="features">
+      <div class="section-heading centered">
+        <span class="eyebrow">Product depth</span>
+        <h2>Inspired by the best personal CRM workflows.</h2>
+        <p>Dex-style follow-ups, Clay-style enrichment thinking, folk-style organization, Monica-style personal notes, Covve-style reminders, and event-friendly capture patterns.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-icon">01</span>
+          <h3>Relationship memory</h3>
+          <p>Store notes, shared context, interests, promises, and important details so every future conversation starts with warmth.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">02</span>
+          <h3>Follow-up rhythm</h3>
+          <p>Use last-contacted dates and priority tags to spot relationships that need attention before they quietly go cold.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">03</span>
+          <h3>Smart segments</h3>
+          <p>Filter contacts by relationship type, search across notes and tags, and build groups for clients, mentors, investors, friends, and prospects.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">04</span>
+          <h3>Privacy-first foundation</h3>
+          <p>Run locally with SQLite or connect PostgreSQL for production. Your relationship data starts in your own project, not inside a black box.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section platform-band">
+      <div class="section-heading centered">
+        <span class="eyebrow">Connection hub</span>
+        <h2>Built around the places your relationships already live.</h2>
+      </div>
+      <div class="platform-grid">
+        <article><strong>Instagram</strong><p>Track creators, friends, communities, and social-first relationships.</p></article>
+        <article><strong>Google</strong><p>Ready for future Gmail, Calendar, and contact sync workflows.</p></article>
+        <article><strong>LinkedIn</strong><p>Organize professional contacts, mentors, recruiters, investors, and leads.</p></article>
+        <article><strong>Email</strong><p>Keep outreach notes and follow-up context close to every contact.</p></article>
+      </div>
+    </section>
+
+    <section class="section workflow-band" id="workflow">
+      <div class="section-heading">
+        <span class="eyebrow">How it works</span>
+        <h2>Capture, understand, reconnect.</h2>
+      </div>
+      <div class="workflow-grid">
+        <article>
+          <strong>Capture</strong>
+          <p>Add contacts from meetings, calls, email introductions, events, or LinkedIn conversations.</p>
+        </article>
+        <article>
+          <strong>Organize</strong>
+          <p>Group people by relationship, company, tags, notes, and the last meaningful interaction.</p>
+        </article>
+        <article>
+          <strong>Nurture</strong>
+          <p>Review follow-up signals and keep important relationships alive with timely, thoughtful outreach.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section comparison-band">
+      <div class="section-heading centered">
+        <span class="eyebrow">Competitive lens</span>
+        <h2>What we borrowed from the category, without the bloat.</h2>
+      </div>
+      <div class="comparison-grid">
+        <article>
+          <h3>Like Dex</h3>
+          <p>Built around remembering people and following up, with a clear view of relationship health.</p>
+        </article>
+        <article>
+          <h3>Like Clay</h3>
+          <p>Designed for rich profiles and context, ready for future enrichment from email, calendar, and social sources.</p>
+        </article>
+        <article>
+          <h3>Like folk</h3>
+          <p>Flexible enough for freelancers, outreach lists, investors, clients, and custom relationship groups.</p>
+        </article>
+        <article>
+          <h3>Like Monica</h3>
+          <p>Personal enough to track friends, mentors, birthdays, gift ideas, and life events later.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section pricing-band" id="pricing">
+      <div class="section-heading centered">
+        <span class="eyebrow">Project roadmap</span>
+        <h2>Built now, ready to grow.</h2>
+        <p>The current version is a complete full-stack foundation. The next level can add reminders, imports, email sync, calendar sync, and deployment-grade PostgreSQL.</p>
+      </div>
+      <div class="roadmap-grid">
+        <article>
+          <strong>Now</strong>
+          <p>Landing page, signup, login, dashboard, contacts, reminders, tasks, notes, calendar, leads, analytics, settings, SQLite, PostgreSQL support, and Vercel config.</p>
+        </article>
+        <article>
+          <strong>Next</strong>
+          <p>Recurring reminders, CSV import, richer interaction logs, and contact timeline history.</p>
+        </article>
+        <article>
+          <strong>Later</strong>
+          <p>LinkedIn-style profile notes, email/calendar integrations, AI follow-up drafts, and enrichment alerts.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Connectly</strong>
+      <p>Build better relationships with contacts, reminders, notes, and social context.</p>
+    </div>
+    <div class="footer-contact">
+      <a href="mailto:hello@personalcrm.local">hello@personalcrm.local</a>
+      <a href="tel:+919876543210">+91 98765 43210</a>
+    </div>
+    <div class="social-links" aria-label="Social platforms">
+      <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+      <a href="https://contacts.google.com/" target="_blank" rel="noreferrer">Google</a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

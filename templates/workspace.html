@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace - Connectly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="workspace-body">
+  <header class="site-header workspace-header">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="Personal CRM home">
+      <span class="brand-mark">P</span>
+      <span>
+        <strong>Connectly</strong>
+        <small>Workspace</small>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Workspace navigation">
+      <a href="{{ url_for('index') }}">Landing page</a>
+      <a href="#contacts">Contacts</a>
+      <a href="#formTitle">Add contact</a>
+    </nav>
+    <form method="post" action="{{ url_for('logout') }}">
+      <button class="nav-cta" type="submit">Logout</button>
+    </form>
+  </header>
+
+  <main class="crm-section workspace-page" id="workspace">
+    <div class="section-heading crm-heading">
+      <span class="eyebrow">Live workspace</span>
+      <h1>Your CRM dashboard</h1>
+      <p>Welcome, {{ user_name }}. Add, edit, search, filter, and review your contacts from one internal page.</p>
+      <button class="primary-button js-new-contact" type="button">Add contact</button>
+    </div>
+
+    <section class="metrics-grid" aria-label="CRM summary">
+      <article class="metric">
+        <span>Total contacts</span>
+        <strong id="totalContacts">0</strong>
+      </article>
+      <article class="metric">
+        <span>Active clients</span>
+        <strong id="clientContacts">0</strong>
+      </article>
+      <article class="metric">
+        <span>Priority people</span>
+        <strong id="priorityContacts">0</strong>
+      </article>
+      <article class="metric">
+        <span>Recent touches</span>
+        <strong id="recentContacts">0</strong>
+      </article>
+    </section>
+
+    <section class="workspace-grid">
+      <section class="panel contacts-panel" id="contacts">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Directory</span>
+            <h2>Contacts</h2>
+          </div>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Search contacts">
+            <select id="relationshipFilter" aria-label="Filter by relationship">
+              <option value="">All relationships</option>
+              <option value="Client">Client</option>
+              <option value="Investor">Investor</option>
+              <option value="Mentor">Mentor</option>
+              <option value="Friend">Friend</option>
+              <option value="Contact">Contact</option>
+            </select>
+          </div>
+        </div>
+        <div class="contact-list" id="contactList" aria-live="polite"></div>
+      </section>
+
+      <aside class="workspace-side">
+        <section class="panel followup-panel">
+          <span class="eyebrow">Today</span>
+          <strong id="todayCount">0 follow ups</strong>
+          <p>Contacts become follow-ups when they have gone more than 21 days without a touchpoint.</p>
+        </section>
+
+        <section class="panel form-panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Record</span>
+              <h2 id="formTitle">Add contact</h2>
+            </div>
+            <button class="ghost-button" id="resetButton" type="button">Clear</button>
+          </div>
+
+          <form id="contactForm">
+            <input type="hidden" id="contactId">
+            <label>
+              Name
+              <input id="name" name="name" required placeholder="Jane Cooper">
+            </label>
+            <label>
+              Email
+              <input id="email" name="email" type="email" required placeholder="jane@example.com">
+            </label>
+            <div class="field-row">
+              <label>
+                Phone
+                <input id="phone" name="phone" placeholder="+1 555 0100">
+              </label>
+              <label>
+                Last contacted
+                <input id="last_contacted" name="last_contacted" type="date">
+              </label>
+            </div>
+            <div class="field-row">
+              <label>
+                Company
+                <input id="company" name="company" placeholder="Acme Inc.">
+              </label>
+              <label>
+                Relationship
+                <select id="relationship" name="relationship">
+                  <option>Client</option>
+                  <option>Investor</option>
+                  <option>Mentor</option>
+                  <option>Friend</option>
+                  <option>Contact</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Tags
+              <input id="tags" name="tags" placeholder="warm, priority, design">
+            </label>
+            <label>
+              Notes
+              <textarea id="notes" name="notes" rows="4" placeholder="Context, follow-up ideas, shared interests"></textarea>
+            </label>
+            <p class="form-message" id="formMessage" role="status"></p>
+            <button class="primary-button full-width" type="submit">Save contact</button>
+          </form>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <button class="floating-add js-new-contact" type="button" title="Add contact">+</button>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

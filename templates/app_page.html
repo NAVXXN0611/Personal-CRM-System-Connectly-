@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} - Connectly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="app-body">
+  <aside class="app-sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="brand-mark">C</span>
+      <span>
+        <strong>Connectly</strong>
+        <small>Personal CRM</small>
+      </span>
+    </a>
+    <nav class="app-nav" aria-label="Internal pages">
+      <a class="{{ 'active' if page_key == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="{{ 'active' if page_key in ['contacts', 'contact_details'] else '' }}" href="{{ url_for('contacts_page') }}">Contacts</a>
+      <a class="{{ 'active' if page_key == 'add_contact' else '' }}" href="{{ url_for('add_contact_page') }}">Add Contact</a>
+      <a class="{{ 'active' if page_key == 'followups' else '' }}" href="{{ url_for('followups_page') }}">Follow-Ups</a>
+      <a class="{{ 'active' if page_key == 'tasks' else '' }}" href="{{ url_for('tasks_page') }}">Tasks</a>
+      <a class="{{ 'active' if page_key == 'notes' else '' }}" href="{{ url_for('notes_page') }}">Notes</a>
+      <a class="{{ 'active' if page_key == 'calendar' else '' }}" href="{{ url_for('calendar_page') }}">Calendar</a>
+      <a class="{{ 'active' if page_key == 'communication' else '' }}" href="{{ url_for('communication_page') }}">Communication</a>
+      <a class="{{ 'active' if page_key == 'leads' else '' }}" href="{{ url_for('leads_page') }}">Leads / Clients</a>
+      <a class="{{ 'active' if page_key == 'analytics' else '' }}" href="{{ url_for('analytics_page') }}">Analytics</a>
+      <a class="{{ 'active' if page_key == 'settings' else '' }}" href="{{ url_for('settings_page') }}">Settings</a>
+    </nav>
+    <form method="post" action="{{ url_for('logout') }}">
+      <button class="sidebar-logout" type="submit">Logout</button>
+    </form>
+  </aside>
+
+  <main class="app-main">
+    <header class="app-topbar">
+      <div>
+        <span class="eyebrow">Connectly workspace</span>
+        <h1>{{ title }}</h1>
+      </div>
+      <div class="topbar-actions">
+        <input class="global-search" id="globalSearch" type="search" placeholder="Search people, notes, tasks">
+        <a class="primary-button" href="{{ url_for('add_contact_page') }}">Quick add contact</a>
+      </div>
+    </header>
+
+    {% if page_key == "dashboard" %}
+      <section class="metrics-grid app-metrics">
+        <article class="metric"><span>Total contacts</span><strong id="totalContacts">{{ stats.total_contacts }}</strong></article>
+        <article class="metric"><span>Upcoming follow-ups</span><strong>{{ stats.upcoming_followups }}</strong></article>
+        <article class="metric"><span>Important people</span><strong>{{ stats.important_people }}</strong></article>
+        <article class="metric"><span>Health score</span><strong>{{ stats.health_score }}%</strong></article>
+      </section>
+      <section class="dashboard-grid">
+        <article class="panel smart-card">
+          <span class="eyebrow">Smart card</span>
+          <h2>People I have not contacted in 30 days</h2>
+          {% for item in reconnect %}
+            <a class="mini-person" href="{{ url_for('contact_details', contact_id=item.id) }}"><span>{{ item.name[:1] }}</span><strong>{{ item.name }}</strong><small>{{ item.last_contacted or "No touchpoint" }}</small></a>
+          {% else %}
+            <p>All key relationships are warm right now.</p>
+          {% endfor %}
+        </article>
+        <article class="panel">
+          <span class="eyebrow">Today</span>
+          <h2>Reminders</h2>
+          {% for item in followups[:4] %}
+            <p class="activity-line">{{ item.next_follow_up }} - Follow up with {{ item.name }}</p>
+          {% endfor %}
+        </article>
+        <article class="panel">
+          <span class="eyebrow">Mini calendar</span>
+          <h2>June 2026</h2>
+          <div class="mini-calendar">
+            {% for day in range(1, 31) %}
+              <span class="{{ 'event-day' if day in [23, 24, 27, 28] else '' }}">{{ day }}</span>
+            {% endfor %}
+          </div>
+        </article>
+        <article class="panel">
+          <span class="eyebrow">Recent activity</span>
+          <h2>Latest updates</h2>
+          {% for item in recent %}
+            <p class="activity-line">{{ item.name }} updated in {{ item.relationship or "Contact" }}</p>
+          {% endfor %}
+        </article>
+      </section>
+    {% endif %}
+
+    {% if page_key == "contacts" %}
+      <section class="panel contacts-panel">
+        <div class="panel-header">
+          <div><span class="eyebrow">Directory</span><h2>All contacts</h2></div>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Search contact">
+            <select id="relationshipFilter"><option value="">All categories</option><option>Friends</option><option>Family</option><option>Clients</option><option>Teachers</option><option>Recruiters</option><option>Business contacts</option><option>Fiverr clients</option><option>College network</option><option>Client</option><option>Investor</option><option>Mentor</option></select>
+            <select id="statusFilter"><option value="">All status</option><option>Active</option><option>Need follow-up</option><option>Important</option></select>
+            <select id="sortFilter"><option value="recent">Recent</option><option value="name">Name</option><option value="priority">Priority</option><option value="followup">Next follow-up</option></select>
+          </div>
+        </div>
+        <div class="contact-list rich-contact-list" id="contactList"></div>
+      </section>
+    {% endif %}
+
+    {% if page_key == "add_contact" %}
+      <section class="panel form-panel wide-form">
+        <div class="panel-header"><div><span class="eyebrow">New relationship</span><h2>Add Contact</h2></div></div>
+        {% include "partials/contact_form.html" %}
+      </section>
+    {% endif %}
+
+    {% if page_key == "contact_details" %}
+      <section class="details-grid">
+        <article class="panel profile-panel">
+          <div class="profile-avatar">{{ contact.name[:1] }}</div>
+          <h2>{{ contact.name }}</h2>
+          <p>{{ contact.role or "Role not added" }} at {{ contact.company or "No company" }}</p>
+          <div class="contact-meta">
+            <span class="pill">{{ contact.relationship or "Contact" }}</span>
+            <span class="pill">{{ contact.status or "Active" }}</span>
+            <span class="pill tag">{{ contact.priority or "Medium" }} priority</span>
+          </div>
+          <p><strong>Phone:</strong> {{ contact.phone or "Not added" }}</p>
+          <p><strong>Email:</strong> {{ contact.email }}</p>
+          <p><strong>Location:</strong> {{ contact.location or "Not added" }}</p>
+          <p><strong>Birthday:</strong> {{ contact.birthday or "Not added" }}</p>
+          <p><strong>How I met:</strong> {{ contact.how_met or "Not added" }}</p>
+          <div class="social-links detail-links">
+            {% if contact.social_linkedin %}<a href="{{ contact.social_linkedin }}">LinkedIn</a>{% endif %}
+            {% if contact.social_instagram %}<a href="{{ contact.social_instagram }}">Instagram</a>{% endif %}
+            {% if contact.social_github %}<a href="{{ contact.social_github }}">GitHub</a>{% endif %}
+          </div>
+          <a class="primary-button detail-edit" href="{{ url_for('add_contact_page') }}?edit={{ contact.id }}">Edit contact</a>
+        </article>
+        <article class="panel">
+          <span class="eyebrow">Timeline</span>
+          <h2>Conversation history</h2>
+          {% for item in communications %}
+            <p class="activity-line">{{ item.date }} - {{ item.type }} with {{ item.contact }}: {{ item.summary }}</p>
+          {% endfor %}
+          <hr>
+          <h3>Personal notes</h3>
+          <p>{{ contact.notes or "No notes yet." }}</p>
+          <h3>Meetings, files, and tasks</h3>
+          <p>Next reminder: {{ contact.next_follow_up or "Not scheduled" }}</p>
+          <p>Common interests: {{ contact.common_interests or "Not added" }}</p>
+          <p>Important details: {{ contact.important_details or "Not added" }}</p>
+        </article>
+      </section>
+    {% endif %}
+
+    {% if page_key == "followups" %}
+      <section class="board-grid">
+        {% for column in ["Today's follow-ups", "Upcoming follow-ups", "Missed reminders", "Completed follow-ups"] %}
+          <article class="panel"><h2>{{ column }}</h2>{% for item in followups[:3] %}<p class="activity-line">{{ item.name }} - {{ item.preferred_communication or "Message" }} - {{ item.next_follow_up }}</p>{% endfor %}</article>
+        {% endfor %}
+      </section>
+      <section class="panel"><span class="eyebrow">AI suggestion</span><h2>Follow-up message template</h2><p>Hi bro, just checking in. Hope everything is going well!</p><p>Professional: Hi, I wanted to quickly follow up and see if there is anything I can help with this week.</p></section>
+    {% endif %}
+
+    {% if page_key == "tasks" %}
+      <section class="table-panel panel"><table><thead><tr><th>Task</th><th>Related contact</th><th>Due date</th><th>Priority</th><th>Status</th></tr></thead><tbody>{% for task in tasks %}<tr><td>{{ task.title }}</td><td>{{ task.contact }}</td><td>{{ task.due }}</td><td>{{ task.priority }}</td><td>{{ task.status }}</td></tr>{% endfor %}</tbody></table></section>
+    {% endif %}
+
+    {% if page_key == "notes" %}
+      <section class="notes-grid">{% for note in notes %}<article class="panel note-card"><span class="eyebrow">{{ note.tag }}</span><h2>{{ note.title }}</h2><p>{{ note.body }}</p><small>{{ note.contact }} - {{ note.date }}</small></article>{% endfor %}</section>
+      <section class="panel">
+        <div class="panel-header"><div><h2>Markdown-style editor</h2><p>Save quick notes in this browser for your workspace.</p></div><button class="primary-button" id="saveNoteButton" type="button">Save note</button></div>
+        <textarea id="noteEditor" rows="8" placeholder="# Meeting notes&#10;- Add follow-up&#10;- Attach contact"></textarea>
+        <div class="saved-notes" id="savedNotes"></div>
+      </section>
+    {% endif %}
+
+    {% if page_key == "calendar" %}
+      <section class="panel"><div class="panel-header"><div><span class="eyebrow">Calendar</span><h2 id="calendarTitle">Monthly view</h2></div><div class="segmented" id="calendarViewButtons"><button class="active" data-calendar-view="month" type="button">Month</button><button data-calendar-view="week" type="button">Week</button><button data-calendar-view="day" type="button">Day</button></div></div><div class="large-calendar" id="calendarGrid">{% for day in range(1, 31) %}<div class="{{ 'client-event' if day in [23, 27] else 'birthday-event' if day in [5, 14] else '' }}" data-week="{{ 1 + ((day - 1) // 7) }}"><strong>{{ day }}</strong><span>{{ "Follow-up" if day in [23, 27] else "Birthday" if day in [5, 14] else "" }}</span></div>{% endfor %}</div></section>
+    {% endif %}
+
+    {% if page_key == "communication" %}
+      <section class="table-panel panel"><table><thead><tr><th>Contact</th><th>Date</th><th>Type</th><th>Summary</th><th>Outcome</th><th>Next action</th></tr></thead><tbody>{% for item in communications %}<tr><td>{{ item.contact }}</td><td>{{ item.date }}</td><td>{{ item.type }}</td><td>{{ item.summary }}</td><td>{{ item.outcome }}</td><td>{{ item.next }}</td></tr>{% endfor %}</tbody></table></section>
+    {% endif %}
+
+    {% if page_key == "leads" %}
+      <section class="pipeline"><article class="panel"><h2>New</h2></article><article class="panel"><h2>Contacted</h2></article><article class="panel"><h2>Proposal Sent</h2></article><article class="panel"><h2>Won</h2></article></section>
+      <section class="table-panel panel"><table><thead><tr><th>Lead</th><th>Service</th><th>Budget</th><th>Source</th><th>Status</th><th>Next follow-up</th></tr></thead><tbody>{% for lead in leads %}<tr><td>{{ lead.name }}</td><td>{{ lead.service }}</td><td>{{ lead.budget }}</td><td>{{ lead.source }}</td><td>{{ lead.status }}</td><td>{{ lead.next }}</td></tr>{% endfor %}</tbody></table></section>
+    {% endif %}
+
+    {% if page_key == "analytics" %}
+      <section class="metrics-grid app-metrics"><article class="metric"><span>Total contacts</span><strong>{{ stats.total_contacts }}</strong></article><article class="metric"><span>Completed follow-ups</span><strong>{{ stats.completed_followups }}</strong></article><article class="metric"><span>Missed follow-ups</span><strong>{{ stats.missed_followups }}</strong></article><article class="metric"><span>Client conversion</span><strong>{{ stats.client_conversion }}%</strong></article></section>
+      <section class="chart-grid"><article class="panel"><h2>Relationship categories</h2>{% for key, value in categories.items() %}<p class="bar-row"><span>{{ key }}</span><strong style="width: {{ value * 22 }}%"></strong></p>{% endfor %}</article><article class="panel"><h2>Monthly networking growth</h2><div class="fake-chart"><span style="height:40%"></span><span style="height:64%"></span><span style="height:52%"></span><span style="height:80%"></span><span style="height:72%"></span></div></article></section>
+    {% endif %}
+
+    {% if page_key == "settings" %}
+      <section class="settings-grid">
+        {% for setting in ["Profile settings", "Theme settings", "Notification settings", "Data backup", "Export contacts", "Import contacts", "Privacy settings", "Change password", "Reset data"] %}
+          <article class="panel setting-card"><h2>{{ setting }}</h2><p>Configure {{ setting.lower() }} for your Connectly workspace.</p><button class="ghost-button settings-action" data-setting="{{ setting }}" type="button">Manage</button></article>
+        {% endfor %}
+      </section>
+      <input id="importCsvInput" type="file" accept=".csv,text/csv" hidden>
+    {% endif %}
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ "Sign up" if mode == "signup" else "Login" }} - Connectly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-panel">
+      <a class="brand auth-brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">P</span>
+        <span>
+          <strong>Connectly</strong>
+          <small>Network intelligence</small>
+        </span>
+      </a>
+      <span class="eyebrow">{{ "Create account" if mode == "signup" else "Welcome back" }}</span>
+      <h1>{{ "Start your relationship workspace" if mode == "signup" else "Login to your workspace" }}</h1>
+      <p>
+        {{ "Create your account to open the internal CRM dashboard." if mode == "signup" else "Enter your details to continue to the internal CRM dashboard." }}
+      </p>
+
+      {% if error %}
+        <p class="auth-error">{{ error }}</p>
+      {% endif %}
+
+      <form class="auth-form" method="post">
+        {% if mode == "signup" %}
+          <label>
+            Name
+            <input name="name" required placeholder="Naveen Kumar">
+          </label>
+        {% endif %}
+        <label>
+          Email
+          <input name="email" type="email" required placeholder="you@example.com">
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" required minlength="6" placeholder="Minimum 6 characters">
+        </label>
+        <button class="primary-button full-width" type="submit">{{ "Create account" if mode == "signup" else "Login" }}</button>
+      </form>
+
+      {% if mode == "signup" %}
+        <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+      {% else %}
+        <p class="auth-switch">New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+      {% endif %}
+    </section>
+
+    <aside class="auth-aside">
+      <span class="eyebrow light">Private workspace</span>
+      <h2>Your contacts stay behind login.</h2>
+      <p>After authentication, you can add contacts, track notes, filter relationships, and review follow-up reminders inside the workspace.</p>
+      <div class="auth-platforms">
+        <span>Instagram</span>
+        <span>Google</span>
+        <span>LinkedIn</span>
+        <span>Email</span>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

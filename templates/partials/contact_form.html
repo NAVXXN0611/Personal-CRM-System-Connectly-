@@ -1,0 +1,44 @@
+<form id="contactForm">
+  <input type="hidden" id="contactId">
+  <div class="field-row">
+    <label>Name<input id="name" name="name" required placeholder="Jane Cooper"></label>
+    <label>Email<input id="email" name="email" type="email" required placeholder="jane@example.com"></label>
+  </div>
+  <div class="field-row">
+    <label>Phone<input id="phone" name="phone" placeholder="+1 555 0100"></label>
+    <label>Profile image URL<input id="profile_image" name="profile_image" placeholder="https://..."></label>
+  </div>
+  <div class="field-row">
+    <label>Company / College<input id="company" name="company" placeholder="Acme Inc."></label>
+    <label>Role<input id="role" name="role" placeholder="Founder, recruiter, teacher"></label>
+  </div>
+  <div class="field-row">
+    <label>Location<input id="location" name="location" placeholder="Bengaluru"></label>
+    <label>Birthday<input id="birthday" name="birthday" type="date"></label>
+  </div>
+  <div class="field-row">
+    <label>Relationship category<select id="relationship" name="relationship"><option>Friends</option><option>Family</option><option>Clients</option><option>Teachers</option><option>Recruiters</option><option>Business contacts</option><option>Fiverr clients</option><option>College network</option><option>Client</option><option>Investor</option><option>Mentor</option><option>Contact</option></select></label>
+    <label>Priority level<select id="priority" name="priority"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+    <label>Status<select id="status" name="status"><option>Active</option><option>Need follow-up</option><option>Important</option></select></label>
+  </div>
+  <div class="field-row">
+    <label>Last contacted<input id="last_contacted" name="last_contacted" type="date"></label>
+    <label>Next follow-up<input id="next_follow_up" name="next_follow_up" type="date"></label>
+  </div>
+  <div class="field-row">
+    <label>LinkedIn<input id="social_linkedin" name="social_linkedin" placeholder="https://linkedin.com/in/..."></label>
+    <label>Instagram<input id="social_instagram" name="social_instagram" placeholder="https://instagram.com/..."></label>
+    <label>GitHub<input id="social_github" name="social_github" placeholder="https://github.com/..."></label>
+  </div>
+  <div class="field-row">
+    <label>First met at<input id="first_met_at" name="first_met_at" placeholder="Conference, Fiverr, college event"></label>
+    <label>Preferred communication<input id="preferred_communication" name="preferred_communication" placeholder="Call, Message, Email, Meeting"></label>
+  </div>
+  <label>Tags<input id="tags" name="tags" placeholder="warm, priority, design"></label>
+  <label>Common interests<input id="common_interests" name="common_interests" placeholder="AI, startups, design"></label>
+  <label>How I met this person<textarea id="how_met" name="how_met" rows="3" placeholder="Short story of the first meeting"></textarea></label>
+  <label>Important personal details<textarea id="important_details" name="important_details" rows="3" placeholder="Family, preferences, milestones, gift ideas"></textarea></label>
+  <label>Notes<textarea id="notes" name="notes" rows="4" placeholder="Context, follow-up ideas, shared interests"></textarea></label>
+  <p class="form-message" id="formMessage" role="status"></p>
+  <button class="primary-button full-width" type="submit">Save contact</button>
+</form>
